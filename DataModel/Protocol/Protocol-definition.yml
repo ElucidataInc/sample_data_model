@@ -1,0 +1,28 @@
+Protocol:
+  description: |
+    Describes the protocols followed in a study, including details such as the cell capture system, library protocol,
+    the chemistry kit and sampling technique used, as well as sequencing related information.
+  properties:
+    cellCaptureSyytem:
+      description: The cell capture system used in the protocol.
+      type: text
+    chemistryKit:
+      description: The chemistry/reagent kit used in the protocol.
+      type: text
+    libraryProtocol:
+      description: The library preparation method used for the dataset.
+      type: text
+    samplingTechnique:
+      description: The method/procedure used for collecting samples.
+      type: text
+    sequencer:
+      description: The sequencing platform used in the protocol.
+      type: text
+    sequencingTechnology:
+      description: The sequencing method used in the protocol.
+      type: text
+    singleCellChemistry:
+      description: The sequencing chemistry used for sequencing the single cell genome.
+      type: text
+  type: object
+  version: 1.0.0

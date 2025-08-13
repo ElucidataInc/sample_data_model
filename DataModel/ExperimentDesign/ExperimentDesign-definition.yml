@@ -1,0 +1,33 @@
+ExperimentDesign:
+  description: |
+    Describes the experimental design of a study, including details such as the organism studied,
+    the total number of samples, comparison groups, and the study's objective.
+  properties:
+    organism:
+      description: The organism under study, providing information about the species or biological system.
+      format: NCBITaxon
+      pattern: '^\d+$'
+      type: string
+    cellLine:
+      description: The cell lines from which the samples were derived for the dataset.
+      format: Cellosaurus
+      pattern: '^CVCL_\d+$'
+      type: text
+    geneticModification:
+      description: The type of genetic modification done on the sample.
+      type: text
+    totalNumberSamples:
+      description: |
+        The total number of samples included in the experiment, representing the size of the dataset.
+      pattern: '^\d+$'
+      type: integer
+    comparisonGroup:
+      description: |
+        Describes how the samples are grouped for comparison, indicating any treatment/control groups or conditions.
+      type: string
+    objective:
+      description: |
+        The objective or goal of the study, outlining the specific aim or purpose of conducting the experiment.
+      type: string
+  type: object
+  version: 1.1.0

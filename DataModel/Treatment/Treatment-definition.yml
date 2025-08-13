@@ -1,0 +1,190 @@
+Treatment:
+  description: Data Model definition for Treatment Entity
+  type: object
+  properties:
+    donor_id:
+      description: Foreign key to map donor ID
+      type: string
+      comments: DO-31724
+    treatment_id:
+      description: Primary key for this treatment
+      type: string
+      comments: TR-7391493
+    event_id:
+      description: Foreign key to map a patient to the event
+      type: string
+      comments: EV-20201123
+    treatment_name:
+      description: Name of the treatment given to the samples i.e. name of the chemical/drug/therapy
+      type: string
+      comments: Carboplatin
+    treatment_response:
+      description: This field indicates the type/extent of response to the treatment
+      type: string
+      enum:
+        - Complete Remission
+        - Complete Remission With Incomplete Hematologic Recovery (cri)
+        - Complete Remission Without Minimal Residual Disease (crmrd-)
+        - Hematologic Relapse (after Crmrd-, Cr, Cri)
+        - Molecular Relapse (after Crmrd-)
+        - Partial Remission
+        - Progressive Disease
+        - Stable Disease
+        - Cytogenetic Complete Remission (crc)
+        - Molecular Complete Remission (crm)
+        - Morphologic Complete Remission
+        - Morphologic Complete Remission With Incomplete Blood Count Recovery (cri)
+        - Morphologic Leukemia-free State
+        - Immune Complete Response (icr)
+        - Immune Confirmed Progressive Disease (icpd)
+        - Immune Partial Response (ipr)
+        - Immune Stable Disease (isd)
+        - Immune Unconfirmed Progressive Disease (iupd)
+        - No Evidence Of Disease (ned)
+        - Minor Response
+        - Physician Assessed Complete Response
+        - Physician Assessed Partial Response
+        - Physician Assessed Progressive Disease
+        - Physician Assessed Stable Disease
+    treatment_response_criteria_method:
+      description: Indicate the criteria used to assess the donor's response to the applied treatment regimen
+      type: string
+      enum:
+        - ELN Dohner AML 2017 Oncology Response Criteria
+        - IWG Cheson AML 2003 Oncology Response Criteria
+        - iRECIST
+        - RECIST
+        - Response Assessment In Neuro-oncology (RANO)
+        - Physician Assessed Response Criteria
+    treatment_type:
+      description: Type of treatment received
+      type: string
+      enum:
+        - Medication
+        - Chemotherapy
+        - Radiation Therapy
+        - Surgery
+        - Cognitive behavioral therapy
+    treatment_type_detail:
+      description: Treatment details which capture type of surgery, types of radiotherapy
+      type: string
+      enum:
+        - Biopsy
+        - Resection, 3D conformal
+        - Intensity-modulated radiation therapy
+        - Volumetric modulated radiation therapy
+        - Image-guided radiation therapy
+        - Stereotactic radiosurgery
+        - Brachytherapy
+        - Superficial x-ray radiation therapy
+        - Intraoperative radiation therapy
+        - Other
+        - Unknown
+    treatment_dosage:
+      description: Treatment dosage for the drug administered over a defined period. Dosages can be increased or decreased as disease/condition improves or degrades
+      type: number
+      minimum: 0
+      comments: 100
+    treatment_anatomic_site:
+      description: Anatomical site of administered drug or chemotherapy
+      type: string
+      comments: arm
+    treatment_anatomical_site_type:
+      description: Anatomical site type such as primary, lymph node, or metastatic
+      type: string
+      enum:
+        - Primary Tumor
+        - Lymph Node
+        - Metastatic
+    days_per_cycle_of_chemotherapy:
+      description: Days per cycle of chemotherapy
+      type: integer
+    number_of_cycles_of_chemotherapy:
+      description: The number of cycles of chemotherapy refers to the repeated administration of chemotherapy drugs over a defined period
+      type: integer
+      minimum: 1
+      comments: 4
+    route_of_administration:
+      description: The route of administration describes how chemotherapy drugs are delivered into the body
+      type: string
+      enum:
+        - Oral
+        - Intravenous
+        - Subcutaneous
+    adverse_event_list:
+      description: Adverse events refer to undesirable or harmful effects experienced by patients as a result of chemotherapy or drug treatments
+      type: array
+      items:
+        type: string
+    adverse_event_treatment:
+      description: Adverse event treatment involves managing and mitigating the side effects and complications associated with drug or chemotherapy
+      type: string
+      comments: Zofran
+    location_reaction_reported:
+      description: Location of Adverse Event
+      type: string
+      comments: injection site redness
+    severity_reported:
+      description: Severity of the adverse event
+      type: string
+      enum:
+        - Mild
+        - Moderate
+        - Severe
+        - Life Threatening
+    previous_treatments:
+      description: Previous treatments for the donor
+      type: string
+    failed_treatments:
+      description: Failed treatments of the donor
+      type: string
+    treatment_switch:
+      description: Treatment switch information for the donor
+      type: string
+    drug_class:
+      description: The class that the drug belongs to in ATC Classification
+      type: string
+    drug_brand_name:
+      description: The brand name of the drug in use
+      type: string
+    drug_name_generic:
+      description: Generic name of the drug
+      type: string
+      comments: Diazepam
+    treatment_chronology_with_surgery:
+      description: The order of events for treatment and surgery
+      type: string
+    treatment_start_date:
+      description: Start date for treatment
+      type: string
+      format: date
+    treatment_end_date:
+      description: End date for treatment
+      type: string
+      format: date
+    is_treatment_ongoing:
+      description: If the patient is currently undergoing treatment or not
+      type: boolean
+    is_primary_treatment:
+      description: Is the treatment type received primary or not
+      type: boolean
+    line_of_treatment:
+      description: If not primary, what is the line of treatment?
+      type: string
+    response_to_treatment_criteria_method:
+      description: Indicate the criteria used to assess the donor's response to the applied treatment regimen
+      type: string
+    outcome_of_treatment:
+      description: Indicate the donor's outcome of the prescribed treatment
+      type: string
+    toxicity_type:
+      description: If the treatment was terminated early due to acute toxicity, indicate whether it was due to hematological toxicity or non-hematological toxicity
+      type: string
+    hematological_toxicity:
+      description: Indicate the hematological toxicities which caused early termination of the treatment
+      type: string
+    non_hematological_toxicity:
+      description: Indicate the non-hematological toxicities which caused early termination of the treatment
+      type: string
+  version: 1.0.0
+ 
