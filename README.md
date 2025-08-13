@@ -1,4 +1,4 @@
-# TranscriptomeInsight
+# Sample Data Model
 Data Model Definition for RNASeq Data
 
 ## Contents
